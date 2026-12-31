@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  燈謎大會
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/riddle-night/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/riddle-night/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "燈謎大會", "url": "https://emilyduet.github.io/tools/riddle-night/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>燈謎大會｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="一支手機就能辦猜燈謎，也能印成紙條掛起來。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="燈謎大會｜打開網頁就能用"><meta property="og:description" content="一支手機就能辦猜燈謎，也能印成紙條掛起來。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/riddle-night/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/riddle-night.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<header><div class="wrap bar"><h1><svg width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><path stroke="#b37d35" stroke-width="4" d="M22 0v52M13 6h18M13 39h18"/><rect x="2" y="7" width="40" height="31" rx="15" fill="#cf3d2a"/><ellipse cx="22" cy="22" rx="12" ry="15" fill="#f65b36" stroke="#a33120"/><path d="m22 13 7 9-7 9-7-9" fill="#ffe09a"/><path stroke="#c63122" stroke-width="6" d="M22 44v10"/></svg>燈謎大會</h1>
+<nav><button data-tab="live">現場猜謎</button><button data-tab="edit">挑選題目</button><button data-tab="paper">印燈謎</button><button data-tab="lantern">做燈籠</button></nav></div></header>
+<main class="wrap">
+<section id="live">
+<div class="line tools"><b id="progress"></b><div class="line"><button id="timer"></button><select id="seconds" aria-label="倒數秒數"><option value="15">15 秒</option><option value="30">30 秒</option><option value="60">60 秒</option><option value="90">90 秒</option></select><button id="full" aria-label="切換全螢幕">全螢幕</button></div></div>
+<div id="scene" aria-live="polite"><div id="badge"></div><div id="q"></div><div id="extra"></div></div>
+<div class="actions"><button id="prev" aria-label="上一題" title="上一題（←）">←</button><button id="hint">看提示</button><button id="answer">公布答案</button><button id="next" class="red">下一題</button></div>
+<div class="line"><h2>分隊計分</h2><button id="teamAdd" class="quiet">＋ 新增隊伍</button></div><div id="teams"></div>
+<div class="line bottom"><button id="reset">重新開始</button><button id="download">下載題目圖</button><button id="share">分享題目圖</button></div>
+<p>把手機畫面投放到電視，橫放就能一起猜。用鍵盤左右鍵也能換題。</p>
+</section>
+<section id="edit" hidden>
+<h2>這一場要猜什麼？</h2>
+<details><summary>自己出題或匯入整組</summary><p>一行一題。題目和答案用 Tab 鍵或「答：」隔開。答案後可再用 Tab 鍵加提示、解釋。</p>
+<textarea maxlength="95000" aria-label="貼上燈謎" id="custom" placeholder="月亮落進碗裡，糯米包住芝麻心。答：湯圓"></textarea>
+<button id="add">加入這一場</button> <label class="btn">讀取整組檔案<input id="file" type="file" accept=".json" hidden></label></details>
+<div class="line bottom"><button class="red" id="play">開始這一場</button><button id="export">存下整組</button><button id="empty">清空選題</button></div>
+<p>增刪、換題組或調整順序後，從第一題開始，分數歸零。</p>
+<div id="emptyMsg" hidden>還沒選題。從下方題庫加入，或貼上自己的題目。</div><div class="cols"><div><h3 id="chosen"></h3><div id="order"></div></div><div><h3>內建題庫 · 200 題</h3><div class="line bottom"><select id="category" aria-label="類別"></select><select id="difficulty" aria-label="難度"></select><button id="batch">全部加入</button></div><div id="pool"></div></div></div>
+</section>
+<section id="paper" hidden><h2>印燈謎</h2><div class="line bottom"><select id="count" aria-label="每張條數"><option value="8">每張 8 條</option><option value="12">每張 12 條</option></select><select id="color" aria-label="紙條顏色"><option>喜氣紅底</option><option>省墨白底</option></select></div><div class="line bottom"><button class="red" id="print">印紙條</button><button id="key">印答案表</button><button id="host">印主持人小抄</button></div><p id="paperInfo"></p><button id="zoom">放大紙條預覽</button><div class="scroll"><div id="preview"></div></div></section>
+<section id="lantern" hidden><h2>剪一盞小燈籠</h2><button class="red" id="make">印出燈籠和摺法</button><p>準備剪刀和膠水。請大人陪孩子一起剪。</p><div class="scroll"><div id="craft"></div></div></section>
+<footer>只存在這台裝置，不上傳、不連網、不收集。<div><button id="friend" class="quiet">把這個工具傳給朋友</button>　<a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div><a class="ed-how" href="https://emilyduet.github.io/tools/how/riddle-night/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<div id="notice" role="status"></div><div id="output"></div>
+<script src="bank.js"></script><script src="core.js"></script><script src="art.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/riddle-night/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/riddle-night/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",g=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);g.id="ed-inapp",g.setAttribute("role","dialog"),g.setAttribute("aria-label","換成手機的瀏覽器"),g.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const f=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/riddle-night/"),f.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{g.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},f.append(u),g.append(f);for(const t of["pointerdown","mousedown","touchstart","click"])g.addEventListener(t,t=>t.stopPropagation());document.body.append(g)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

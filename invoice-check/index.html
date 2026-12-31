@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  發票對獎
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/invoice-check/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/invoice-check/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "發票對獎", "url": "https://emilyduet.github.io/tools/invoice-check/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>發票對獎｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="每張只打末三碼，馬上知道中哪個獎、多少錢。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="發票對獎｜打開網頁就能用"><meta property="og:description" content="每張只打末三碼，馬上知道中哪個獎、多少錢。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/invoice-check/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/invoice-check.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06080c">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<main>
+<header><h1><svg viewBox="0 0 40 18" aria-hidden="true"><rect x="1" y="1" width="13" height="16" rx="5"/><rect x="26" y="1" width="13" height="16" rx="5"/></svg>發票對獎</h1><p class="lead">每張只打最後 3 個號碼。沒中就換下一張，可能中了再打前面 5 碼。</p></header>
+<h2 id="tp">先選發票上的月份</h2>
+<div class="periods" id="periods" role="group" aria-labelledby="tp"></div>
+<p class="note" id="claim"></p>
+<section class="panel pad" aria-label="對獎">
+<p class="ask" id="ask">打發票的末 3 碼</p>
+<div class="boxes" id="boxes" aria-hidden="true"></div>
+<div class="msg" id="msg" aria-live="assertive"></div>
+<div class="keys" id="keys">
+<button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+<button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+<button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+<button type="button" data-k="c" class="fn">這張重打</button><button type="button" data-k="0">0</button><button type="button" data-k="b" class="fn">倒退</button>
+</div>
+</section>
+<section class="panel" aria-labelledby="ts">
+<h2 id="ts">這次對了幾張</h2>
+<div class="stat"><div><b id="sAll">0</b><span>對了幾張</span></div><div><b id="sWin">0</b><span>中獎幾張</span></div><div><b id="sSum">0</b><span>共幾元</span></div></div>
+<ul class="wins" id="wins"></ul>
+<p class="note" id="taxnote" hidden>金額是還沒扣稅的。三獎以上會先扣 20% 所得稅；五獎以上要繳 0.4% 印花稅（用兌獎 APP 設定領獎帳戶可以免）。</p>
+<div class="row"><button type="button" class="primary" id="share">傳給家人</button><button type="button" id="reset">全部重來</button></div>
+</section>
+<details id="tbl">
+<summary>看這一期的中獎號碼</summary>
+<div id="numbers"></div>
+</details>
+<details id="cus">
+<summary>新的一期開獎了？自己輸入號碼</summary>
+<p class="note">115 年 11–12 月的發票，116/1/25 才開獎。開獎後照財政部公布的號碼打進來，就能繼續用。號碼只存在這台裝置。</p>
+<label for="cName">這一期叫什麼</label><input id="cName" maxlength="20" placeholder="例如 115 年 11–12 月" autocomplete="off">
+<label for="cSp">特別獎（8 碼）</label><input id="cSp" inputmode="numeric" maxlength="8" autocomplete="off">
+<label for="cGr">特獎（8 碼）</label><input id="cGr" inputmode="numeric" maxlength="8" autocomplete="off">
+<label for="cF1">頭獎第 1 組（8 碼）</label><input id="cF1" inputmode="numeric" maxlength="8" autocomplete="off">
+<label for="cF2">頭獎第 2 組</label><input id="cF2" inputmode="numeric" maxlength="8" autocomplete="off">
+<label for="cF3">頭獎第 3 組</label><input id="cF3" inputmode="numeric" maxlength="8" autocomplete="off">
+<label for="cEx">增開六獎（3 碼，有才打，用空白隔開）</label><input id="cEx" inputmode="numeric" maxlength="40" autocomplete="off">
+<label for="cCl">領獎期間（照公告抄）</label><input id="cCl" maxlength="40" placeholder="例如 116/2/6 到 116/5/5" autocomplete="off">
+<p class="msg2" id="cMsg" aria-live="polite"></p>
+<div class="row"><button type="button" class="primary" id="cSave">存起來用</button><button type="button" id="cDel">刪掉這一期</button></div>
+</details>
+<details>
+<summary>怎樣算中獎、這裡做不到什麼</summary>
+<table><tbody id="rules"></tbody></table>
+<p>同一張對中好幾個獎，只能領一個。</p>
+<p><b>雲端發票專屬獎不在這裡對。</b>存在手機條碼、會員卡裡的發票，中獎會自動通知，請看財政部的兌獎 APP。</p>
+<p>這裡只對紙本發票上的號碼。領獎要帶身分證和中獎發票，在領獎期間內去領，過期不能領。</p>
+<p>沒有寫金額的發票、買的人是公司或機關的發票，不能領獎。</p>
+</details>
+<p class="note">這是幫你先篩一遍。有沒有中、能不能領，以財政部公告的中獎號碼和「統一發票給獎辦法」為準。</p>
+<p class="src">資料來源：財政部稅務入口網「統一發票號碼獎中獎號碼」<a href="https://invoice.etax.nat.gov.tw/">invoice.etax.nat.gov.tw</a>（頁面更新日 115/12/3）。查詢日期 2026/12/31。內建 115 年 9–10 月、115 年 7–8 月兩期的號碼、獎金和領獎期間；這兩期官方沒有增開六獎。</p>
+<footer>資料只留在這台裝置，不上傳、不連網、不收集。<br><a href="https://emilyduet.github.io/tools/">看其他免費工具</a><br><a class="ed-how" href="https://emilyduet.github.io/tools/how/invoice-check/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/invoice-check/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/invoice-check/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const c=/\bLine\//.test(e),d=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!c&&!d)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",c&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(c?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(c&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(c&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/invoice-check/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",c&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

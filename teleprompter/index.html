@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  手機提詞機
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/teleprompter/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/teleprompter/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "手機提詞機", "url": "https://emilyduet.github.io/tools/teleprompter/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>手機提詞機｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="拍影片、上台講話，字自己往上捲。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="手機提詞機｜打開網頁就能用"><meta property="og:description" content="拍影片、上台講話，字自己往上捲。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/teleprompter/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/teleprompter.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<header><h1><svg viewBox="0 0 44 44" width="42" height="42"><rect width="44" height="44" rx="13" fill="#08695e"/><path d="M10 10H34M18 18H31M18 25H28M10 33H34" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M7 16L14 21.5L7 27Z" fill="#aff7c4"/></svg>手機提詞機</h1><button id="library" data-icon="folder">我的稿子</button><button id="help" aria-label="使用說明" data-icon="help"></button></header>
+<main>
+<section id="preview">
+<div id="screen">
+<div id="glass"><div id="band"></div><div id="window"><div id="roll"></div></div></div>
+<div class="bar"><span id="status">提詞預覽</span><button id="expand" data-icon="expand" aria-label="全螢幕預覽"></button></div>
+<div class="bottom"><span id="now">00:00</span><input type="range" id="seek" aria-label="提詞進度" min="0" max="10000" value="0"><span id="end"></span></div>
+<div id="counter" aria-live="polite" hidden></div><div id="notice" role="status"></div>
+</div>
+<div class="actions"><button id="start" class="primary" data-icon="play">開始提詞</button><button id="practice" data-icon="mic">錄音練習</button></div>
+<div id="recording" hidden><h2>剛才的練習</h2><audio controls></audio><p id="estimate"></p><p>重新整理或錄下一次前，請先下載錄音。</p><a id="saveAudio" download>下載錄音</a><button id="discard">刪除錄音</button></div>
+<details open><summary>畫面設定</summary>
+<div id="options">
+<label>字體大小<input id="size" type="range" min="24" max="84"><output></output></label>
+<label>行距<input id="spacing" type="range" min="1.3" max="2.3" step=".1"><output></output></label>
+<label>左右留白<input id="margin" type="range" min="0" max="25"><output></output></label>
+<div class="checks"><label><input type="checkbox" id="light">白底黑字</label><label><input type="checkbox" id="near">靠近鏡頭</label><label><input type="checkbox" id="mirror">左右反轉</label><label><input type="checkbox" id="flip">上下反轉</label></div>
+</div><label id="blankOption" hidden><input type="checkbox" id="keepBlanks">保留全部空行</label></details>
+</section>
+<section id="editor">
+<div class="card">
+<div class="row"><h2 data-icon="edit">編輯稿子</h2><button id="paste">貼上稿子</button><button id="examples">範例稿<svg aria-hidden="true" width="14" height="10" viewBox="0 0 14 10"><path d="M1 2L7 8L13 2" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+<input id="title" aria-label="稿子名稱" placeholder="稿子名稱">
+<textarea id="copy" aria-label="稿子內容" placeholder="在這裡貼上或輸入稿子…"></textarea>
+<div class="row meta"><span id="saved"></span><span id="words"></span></div>
+<div id="marks"><button>停頓</button><button>強調</button><button>換氣</button><button>看鏡頭笑</button><button>旁白</button></div>
+</div>
+<div class="card">
+<h2 data-icon="speed">提詞速度</h2>
+<div class="tabs"><button id="byRate">每分鐘字數</button><button id="byTime">指定時間</button></div>
+<div class="row"><label id="unit">每分鐘 <input type="number" id="rate" min="1" max="5000"> 字</label><label hidden id="target">講 <input type="number" id="minutes" step=".1" min=".1" max="600"> 分鐘</label><strong id="total"></strong></div>
+<input type="range" id="speed" min="60" max="600" step="5" aria-label="每分鐘字數">
+</div>
+<div id="export"><button data-icon="download" id="download">下載文字檔</button><button id="share">分享稿子圖片</button><button id="print">列印</button></div>
+</section>
+</main>
+<footer><p>稿子和錄音只留在這台裝置，不上傳、不連網、不收集資料。</p>
+<button id="friend">把這個工具傳給朋友</button>　<a href="https://emilyduet.github.io/tools/">看其他免費工具</a><p><a class="ed-how" href="https://emilyduet.github.io/tools/how/teleprompter/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></p></footer>
+<article></article>
+<dialog><button id="close" aria-label="關閉">×</button><h2 id="heading"></h2><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/teleprompter/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/teleprompter/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/teleprompter/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

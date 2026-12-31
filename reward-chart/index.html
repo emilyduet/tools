@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  集點獎勵表自己印
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/reward-chart/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/reward-chart/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "集點獎勵表自己印", "url": "https://emilyduet.github.io/tools/reward-chart/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集點獎勵表自己印｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="刷牙、寫功課做到就貼一格，走到終點換約定。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="集點獎勵表自己印｜打開網頁就能用"><meta property="og:description" content="刷牙、寫功課做到就貼一格，走到終點換約定。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/reward-chart/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/reward-chart.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<header><div class="wrap bar"><h1><span id="logo"></span>集點獎勵表自己印</h1><nav><button id="sound"></button><button id="guide">給大人看</button></nav></div></header>
+<main class="wrap">
+<aside>
+<section><h2><b>1</b>誰要做什麼？<button id="people">切換／新增</button></h2>
+<input id="who" maxlength="8" aria-label="名字">
+<div id="tasks"></div><button class="edit" id="edit">＋ 挑選或修改任務</button></section>
+<section><h2><b>2</b>集滿換什麼？</h2>
+<div class="number">集滿<button id="minus">−</button><input type="number" min="10" max="100" id="goal" aria-label="格數"><button id="plus">＋</button>格</div>
+<div class="reward"><input id="reward" maxlength="18" aria-label="約定"><button id="pick" aria-label="挑約定">⌄</button></div></section>
+<section><h2><b>3</b>選主題圖</h2><div id="themes"></div></section>
+</aside>
+<article>
+<div class="toolbar"><div id="tabs"></div><button id="print">印出來</button></div>
+<button id="goSettings"></button><div id="dates"><button id="prev">‹</button><strong id="period"></strong><button id="next">›</button><button id="today">今天</button></div>
+<div id="paper"></div>
+<div id="status"></div><div id="quick"></div>
+<div class="actions"><button id="download">下載圖片</button><button id="share">傳給家人</button><button id="extras">貼紙和獎狀</button></div>
+<div class="links"><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div>
+</article>
+</main>
+<footer><p id="privacy">資料只留在這台裝置，不上傳、不連網、不收集。</p><a class="ed-how" href="https://emilyduet.github.io/tools/how/reward-chart/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+<dialog><form method="dialog"><button aria-label="關閉">×</button></form><div id="content"></div></dialog>
+<div id="toast" role="status"></div><div id="pages"></div>
+<script src="core.js"></script><script src="art.js"></script><script src="route.js"></script><script src="app.js"></script>
+<script src="output.js"></script><!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/reward-chart/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/reward-chart/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,a=navigator.share;if(a)try{navigator.share=t=>{if(!t||"object"!=typeof t)return a.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return a.call(navigator,e)}}catch{}const n=navigator.clipboard,i=n&&n.writeText;if(i)try{n.writeText=t=>i.call(n,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/reward-chart/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

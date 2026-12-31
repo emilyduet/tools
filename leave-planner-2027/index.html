@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  2027 請假攻略
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/leave-planner-2027/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/leave-planner-2027/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "2027 請假攻略", "url": "https://emilyduet.github.io/tools/leave-planner-2027/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 請假攻略｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="請 2 天連休 11 天，全年連假請法一次看。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="2027 請假攻略｜打開網頁就能用"><meta property="og:description" content="請 2 天連休 11 天，全年連假請法一次看。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/leave-planner-2027/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/leave-planner-2027.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06080c">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<main>
+<header><h1><svg viewBox="0 0 40 18" aria-hidden="true"><rect x="1" y="1" width="13" height="16" rx="5"/><rect x="26" y="1" width="13" height="16" rx="5"/></svg>2027 請假攻略</h1><p class="lead">2027 哪幾天放假、請哪幾天可以連休最久，一次看完。</p></header>
+<section class="panel hero" aria-live="polite">
+<p class="k" id="nextK">離下一個連假還有</p>
+<p class="big" id="nextBig">－</p>
+<p class="nextName" id="nextName"></p>
+<p class="note" id="nextTip"></p>
+<p class="note" id="nextOne" hidden></p>
+</section>
+<h2>全年連假和請法</h2>
+<p class="note">「請法」是電腦照日曆算的：只請 1～5 天，挑接得上週末的。按「放到月曆」可以自己再加減。</p>
+<div id="list"></div>
+<h2 id="pickTitle">自己選要請哪幾天</h2>
+<section class="panel cal" id="calBox">
+<div class="calHead"><button type="button" id="prev" aria-label="上個月">‹</button><strong id="ym">2027 年 2 月</strong><button type="button" id="next" aria-label="下個月">›</button></div>
+<div class="grid wk" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+<div class="grid" id="grid"></div>
+<p class="legend"><span class="lg off"></span>放假　<span class="lg pick"></span>你請的假　<span class="lg work"></span>上班</p>
+<div class="out" id="pickOut" aria-live="polite"></div>
+<button type="button" id="clear">全部清掉重選</button>
+</section>
+<h2>帶著走</h2>
+<div class="row noprint">
+<button type="button" class="primary" id="ics">加進手機行事曆</button>
+<button type="button" id="copy">複製傳給同事</button>
+</div>
+<p class="note" id="msg" aria-live="polite">「加進手機行事曆」會下載一個 .ics 檔，點開它就能把 12 段假期加進行事曆。</p>
+<details>
+<summary>先看這幾件事</summary>
+<p>這是<b>政府機關</b>的辦公日曆。公司行號、輪班、排班的人，放假和補假以自己公司為準。</p>
+<p>2027 整年沒有補班日。</p>
+<p>這裡只算 2027/1/1 到 2028/1/2。2026 年底和 2028 年之後的日子不拿來接。</p>
+<p>請假要照公司規定先問主管。這裡只幫你數日子，是粗估，實際以公司核准為準。</p>
+</details>
+<p class="src">資料來源：行政院人事行政總處「中華民國一百一十六年政府行政機關辦公日曆表」（115 年 5 月 21 日公告）<br>https://www.dgpa.gov.tw/information?uid=30&amp;pid=12982<br>查詢日期 2026/12/31，適用 2027 年（民國 116 年）。</p>
+<footer>資料只留在這台裝置，不上傳、不連網、不收集。<br><a href="https://emilyduet.github.io/tools/">看其他免費工具</a><br><a class="ed-how" href="https://emilyduet.github.io/tools/how/leave-planner-2027/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),e=location.hostname;for(const e of["pointerdown","mousedown","touchstart","click"])t.addEventListener(e,t=>t.stopPropagation());e&&"emilyduet.github.io"!==e&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(e)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/leave-planner-2027/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/leave-planner-2027/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/leave-planner-2027/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

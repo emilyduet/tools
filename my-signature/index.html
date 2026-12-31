@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<!-- EmilyDuet:start -->
+<!--
+  我的電子簽名
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/my-signature/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/my-signature/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "我的電子簽名", "url": "https://emilyduet.github.io/tools/my-signature/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的電子簽名｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="手寫或拍下來，變成透明底的簽名圖。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="我的電子簽名｜打開網頁就能用"><meta property="og:description" content="手寫或拍下來，變成透明底的簽名圖。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/my-signature/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/my-signature.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="style.css"><style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body><main>
+<header><h1><span class="logo"><svg viewBox="0 0 40 40"><path fill="white" d="M5 34 10 14 25 8 32 15 26 30 6 35 17 24a4 4 0 1 0-2-2Z"/><path stroke="white" stroke-width="5" d="m27 5 9 9"/></svg></span>我的電子簽名</h1><canvas id='mini' width='400' height='160' aria-label='簽名範例'></canvas><small><i data-i="lock"></i>只在本機處理，不上傳、不連網、不收集</small></header>
+<nav><button id="make" class="active"><i data-i="pen"></i>製作簽名</button><button id="paste"><i data-i="doc"></i>貼到文件</button></nav>
+<div id="work">
+<section id="editor">
+<div class="modes"><button id="hand" class="active"><i data-i="draw"></i>手寫簽名</button><button id="pic"><i data-i="camera"></i>照片去背</button></div>
+<div id="drawing"><div class="tools"><div id="colors"><button class="active" aria-label="黑色"></button><button aria-label="藍色"></button></div><div id="widths"><button aria-label="細筆"></button><button class="active" aria-label="中筆"></button><button aria-label="粗筆"></button></div><div><button id="undo" aria-label="復原上一筆"><i data-i="undo"></i><span>復原</span></button><button id="erase" aria-label="清空"><i data-i="bin"></i><span>清空</span></button></div></div>
+<div class="pad"><div id="hint"><i data-i="pen"></i>在這裡簽名</div><canvas id="pad" width="1800" height="900"></canvas></div>
+<div class="under"><span><i data-i="rotate"></i>手機轉橫，簽得更順手</span><button id="expand"><i data-i="expand"></i>放大簽名</button></div></div>
+<div hidden id="photo"><label class="upload"><i data-i="camera"></i><span id="choose">拍照或選簽名照片</span><input type="file" accept="image/*" id="paper"></label><p>用白紙寫，拍近一點，只拍要留下的字。</p><label>多留一點<input id="level" type="range" min="-100" max="100" value="0">多去一點</label></div>
+</section>
+<aside><h2><i data-i="spark"></i>簽名預覽 <b id="badge">範例</b></h2><div class="check"><canvas id="preview" width="900" height="400"></canvas></div>
+<div class="options"><select id="format" aria-label="圖片格式"><option>透明 PNG</option><option>白底 JPG</option></select><select id="size" aria-label="圖片寬度"><option value="600">小・600 像素</option><option value="1200" selected>中・1200 像素</option><option value="2400">大・2400 像素</option></select></div>
+<div class="actions"><button id="save" class="primary"><i data-i="download"></i>下載簽名圖</button><button title='分享圖片' id="share" aria-label="分享簽名圖"><i data-i="share"></i></button></div>
+<div class="remember"><label><input type="checkbox" id="remember">記住我的簽名</label><button id="forget" hidden>清除記錄</button></div>
+</aside></div>
+<section id="document" hidden><div class="actions"><label class="upload">選文件圖片<input type="file" accept="image/*" id="file"></label><button id="use">另選簽名圖</button><input type="file" id="import" hidden accept="image/*"><label><input type="checkbox" id="dated">加日期</label><input type="date" id="date" hidden></div><p id="instructions">先製作簽名，或選一張已經做好的簽名圖。</p><div id="sheet" hidden><canvas id="page"></canvas><div id="box"><button aria-label="拖曳調整大小">↘</button></div></div><div class="actions" id="docActions" hidden><button class="primary" id="export">下載文件圖片</button><button id="send">分享圖片</button></div></section>
+<div id="links" hidden><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div>
+<div class="note"><i data-i="shield"></i><div><strong>簽名前提醒你</strong><p>這只是簽名的圖片，不是有憑證的電子簽章。重要合約請先問對方收不收。<br>不要把簽名圖傳給不認識的人，也不要簽別人的名字。</p></div></div>
+<footer><a class="ed-how" href="https://emilyduet.github.io/tools/how/my-signature/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main><div id="toast" role="status" hidden></div><img id="print" hidden alt="列印成品"><script src="core.js"></script><script src="app.js"></script><!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/my-signature/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/my-signature/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const s=new URL(location.href),p=s.searchParams.has(t);if(p){s.searchParams.delete(t);try{history.replaceState(history.state,"",s)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",g=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);g.id="ed-inapp",g.setAttribute("role","dialog"),g.setAttribute("aria-label","換成手機的瀏覽器"),g.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!p?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!p?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const f=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!p){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/my-signature/"),f.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!p?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{g.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},f.append(u),g.append(f);for(const t of["pointerdown","mousedown","touchstart","click"])g.addEventListener(t,t=>t.stopPropagation());document.body.append(g)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body></html>

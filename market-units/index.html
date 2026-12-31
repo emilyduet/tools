@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  斤兩換算
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/market-units/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/market-units/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "斤兩換算", "url": "https://emilyduet.github.io/tools/market-units/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斤兩換算｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="台斤、兩、公克、磅一次換好，還能算要付多少。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="斤兩換算｜打開網頁就能用"><meta property="og:description" content="台斤、兩、公克、磅一次換好，還能算要付多少。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/market-units/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/market-units.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06080c">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<main>
+<header><h1><svg viewBox="0 0 40 18" aria-hidden="true"><rect x="1" y="1" width="13" height="16" rx="5"/><rect x="26" y="1" width="13" height="16" rx="5"/></svg>斤兩換算</h1><p class="lead">打一個數字，台斤、兩、公斤、公克、磅、盎司一次換好。還能比價錢、算要付多少。</p></header>
+<section class="panel" aria-labelledby="t1">
+<h2 id="t1"><b class="no">1</b>重量換算</h2>
+<div class="pair">
+<div><label for="wv">重量</label><input id="wv" inputmode="decimal" autocomplete="off" value="1"></div>
+<div><label for="wu">單位</label><select id="wu"><option value="tj">台斤</option><option value="tl">兩</option><option value="kg">公斤</option><option value="g">公克</option><option value="lb">磅</option><option value="oz">盎司</option></select></div>
+</div>
+<div class="chips" aria-label="常用">
+<button type="button" data-v="0.5" data-u="tj">半斤</button><button type="button" data-v="4" data-u="tl">4 兩</button><button type="button" data-v="1.5" data-u="tj">1 斤半</button><button type="button" data-v="1" data-u="kg">1 公斤</button><button type="button" data-v="1" data-u="lb">1 磅</button><button type="button" data-v="8" data-u="oz">8 盎司</button>
+</div>
+<p class="say" id="wsay" aria-live="polite"></p>
+<div class="list" id="wout"></div>
+<button type="button" class="copy" id="wcopy">複製這組換算</button>
+</section>
+<section class="panel" aria-labelledby="t2">
+<h2 id="t2"><b class="no">2</b>價錢換算</h2>
+<p class="note">攤販喊一斤多少，超市標 100 公克多少，換成同一種就能比。</p>
+<div class="pair">
+<div><label for="pv">價錢（元）</label><input id="pv" inputmode="decimal" autocomplete="off" value="320"></div>
+<div><label for="pu">是哪一種</label><select id="pu"><option value="tj">每台斤</option><option value="tl">每兩</option><option value="kg">每公斤</option><option value="h">每 100 公克</option><option value="lb">每磅</option></select></div>
+</div>
+<div class="list" id="pout" aria-live="polite"></div>
+</section>
+<section class="panel" aria-labelledby="t3">
+<h2 id="t3"><b class="no">3</b>買多少，要多少錢</h2>
+<div class="pair">
+<div><label for="cv">單價（元）</label><input id="cv" inputmode="decimal" autocomplete="off" value="320"></div>
+<div><label for="cu">是哪一種</label><select id="cu"><option value="tj">每台斤</option><option value="tl">每兩</option><option value="kg">每公斤</option><option value="h">每 100 公克</option><option value="lb">每磅</option></select></div>
+</div>
+<div class="pair">
+<div><label for="bv">要買多少</label><input id="bv" inputmode="decimal" autocomplete="off" value="6"></div>
+<div><label for="bu">單位</label><select id="bu"><option value="tj">台斤</option><option value="tl" selected>兩</option><option value="kg">公斤</option><option value="g">公克</option><option value="lb">磅</option><option value="oz">盎司</option></select></div>
+</div>
+<div class="total" aria-live="polite"><span class="note">大約要付</span><div class="big" id="cout">—</div><p class="note" id="chow"></p></div>
+<button type="button" class="copy" id="ccopy">複製算式</button>
+</section>
+<details>
+<summary>這裡的斤、兩是哪一種</summary>
+<p>這裡算的是<b>台斤</b>：1 台斤＝600 公克＝16 兩，1 兩＝37.5 公克。</p>
+<p>台斤、兩不是法定單位，是市場習慣用的；標準檢驗局的磅秤規範有寫這個換算。</p>
+<p>中國的「市斤」是 500 公克，香港的「斤」也跟台斤不一樣重。看國外網站或食譜的「斤」，先確認是哪裡的斤。</p>
+<p>盎司是秤食物用的那種（1 磅＝16 盎司）。量液體的盎司、算黃金的盎司不一樣，這裡不能換。</p>
+</details>
+<p class="note">這是粗估。實際重量和價錢以店家的磅秤和標價為準，金額四捨五入到元。</p>
+<p class="src">資料來源（查詢日期 2026/12/31）：<br>
+台斤、兩：經濟部標準檢驗局「衡器檢定檢查技術規範」CNMV 76 第 4.8 節（1 台斤＝0.6 kg、1 台兩＝37.5 g、1 台斤＝16 台兩）<a href="https://www.bsmi.gov.tw/wSite/laws/review.jsp?lawId=2c9081fe1cb0bfc1011cb1593d190699">bsmi.gov.tw</a><br>
+磅：經濟部能源署「單位換算表」（1 磅＝0.755987283 台斤，就是 453.59237 公克）<a href="https://www.moeaea.gov.tw/ecw/main/content/wHandMenuFile.ashx?file_id=1509">moeaea.gov.tw</a>；國家度量衡標準實驗室「質量單位換算」（1 公斤＝2.204622 磅、2 市斤）<a href="https://www.nml.org.tw/unit-conversion.html?view=unitconversion">nml.org.tw</a><br>
+盎司：用 1 磅的 16 分之 1（28.3495 公克），和美國國家標準暨技術研究院 NIST SP 811 附錄 B.8 列的 28.34952 公克相同 <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">nist.gov</a></p>
+<footer>資料只留在這台裝置，不上傳、不連網、不收集。<br><a href="https://emilyduet.github.io/tools/">看其他免費工具</a><br><a class="ed-how" href="https://emilyduet.github.io/tools/how/market-units/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/market-units/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/market-units/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const s=new URL(location.href),p=s.searchParams.has(t);if(p){s.searchParams.delete(t);try{history.replaceState(history.state,"",s)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!p?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!p?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!p){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/market-units/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!p?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

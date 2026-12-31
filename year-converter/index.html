@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  年份對照
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/year-converter/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/year-converter/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "年份對照", "url": "https://emilyduet.github.io/tools/year-converter/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年份對照｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="民國、西元、生肖、幾歲、念幾年級，一打就知道。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="年份對照｜打開網頁就能用"><meta property="og:description" content="民國、西元、生肖、幾歲、念幾年級，一打就知道。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/year-converter/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/year-converter.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<main>
+<header><h1><svg width="40" height="42" viewBox="0 0 40 42" aria-hidden="true"><rect x="2" y="6" width="36" height="34" rx="7" fill="#137568"/><path stroke="white" stroke-width="3" d="M3 17H37M11 23h5m6 0h6M11 30h5m6 0h6"/><path stroke="#ed7946" stroke-linecap="round" stroke-width="5" d="M12 3v7M28 3v7"/></svg>年份對照</h1><span id="today"></span></header>
+<nav><button>查出生年</button><button>年份對照表</button><button>算日期</button></nav>
+<section id="lookup">
+<div class="layout">
+<div class="panel">
+<label for="year">出生年份或生日</label><div class="field"><input id="year" autocomplete="off" value="102" placeholder="民國或西元"></div>
+<p>可填 38、1985 或七十八年三月五日</p>
+<div class="line"><b>月日（選填）</b><button class="quiet" id="clear">清除月日</button></div>
+<div class="pair"><select id="month" aria-label="出生月"></select><select id="day" aria-label="出生日"></select></div>
+</div>
+<div>
+<article id="ticket" aria-live="polite">
+<div class="scene"><div id="birth"></div><h2 id="years"></h2></div>
+<div class="stats" id="stats"></div>
+<div id="note"></div>
+</article>
+<div id="error" role="alert"></div>
+<div id="actions"><div class="pair"><button class="primary" id="share"><svg viewBox="0 0 24 24"><path d="M8 8l4-4 4 4m-4-4v12M6 11H4v10h16V11h-2"/></svg>傳給家人</button><button id="download"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下載圖片</button></div>
+<div id="status" role="status"></div>
+<div class="links"><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div></div>
+</div></div>
+<div class="panel school" id="school"><h3>入學時間表</h3><div id="steps"></div><p>9 月 1 日滿 6 歲可上小一，9 月 2 日起出生的孩子晚一學年。提早入學、延後入學不算在內，以學校通知為準。</p></div>
+<details><summary>年齡、虛歲和年級怎麼算？</summary>今年滿幾歲用今年減出生年。足歲按生日算，遇到當月沒有這一天，就用月底。2 月 29 日出生，平年以 2 月 28 日滿歲。虛歲出生算一歲，每逢農曆正月初一加一歲。年級每年 9 月 1 日更新，按大學讀四年估算。</details>
+</section>
+<section hidden class="panel">
+<h3>民國 1～130 年</h3><input type="search" id="search" placeholder="搜尋民國、西元、生肖或年級" aria-label="搜尋年份對照表">
+<p>生肖和虛歲以當年正月初一當天或之後出生為準。左右滑看年級。年級依 9 月 1 日以前（含當天）、以後排列。</p>
+<button class="primary" id="print">印出近 80 年（A4）</button><div class="scroll"><table><thead><tr><th>民國</th><th>西元</th><th>生肖</th><th>今年滿</th><th>虛歲</th><th>年級</th></tr></thead><tbody></tbody></table></div>
+<p id="count"></p>
+</section>
+<section hidden class="panel tools">
+<h3>兩個日期差多久？</h3>
+<div class="pair"><label>開始日<input id="from" type="date"></label><label>結束日<input id="to" type="date"></label></div><output id="gap"></output>
+<h3>往後推算</h3><div class="pair"><label>起算日<input type="date" id="base"></label><label>往後幾天<input type="number" min="0" max="99999" id="days" value="100"></label></div><output id="after"></output><p>起算日算第 0 天，隔天是第 1 天。</p>
+<h3>寶寶的日子</h3><label>出生日期<input id="baby" type="date"></label><output id="milestones"></output><p>滿月按一個月算。當月沒有同一天，就用月底。</p>
+</section>
+<footer>資料只留在這台裝置，不上傳、不連網、不收集。<br><a class="ed-how" href="https://emilyduet.github.io/tools/how/year-converter/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<div id="paper"></div>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/year-converter/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/year-converter/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/year-converter/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

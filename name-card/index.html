@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  名片自己印
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/name-card/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/name-card/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "名片自己印", "url": "https://emilyduet.github.io/tools/name-card/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名片自己印｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="12 種設計，一張 A4 印 10 張。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="名片自己印｜打開網頁就能用"><meta property="og:description" content="12 種設計，一張 A4 印 10 張。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/name-card/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/name-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script><script defer src="draw.js"></script><script defer src="app.js"></script>
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<header><div class="wrap bar"><h1><svg width="43" height="39" viewBox="0 0 44 40" aria-hidden="true"><rect x="3" y="6" width="33" height="23" rx="4" fill="#f4a83e" transform="rotate(-14 19 17)"/><rect x="7" y="11" width="35" height="24" rx="4" fill="#10675b" stroke="#fff" stroke-width="2"/><circle cx="17" cy="23" r="4" fill="white"/><path stroke="white" stroke-width="2" d="M25 20h11m-11 6h7"/></svg>名片自己印</h1><span id="status">資料只留在這台裝置，不上傳、不連網、不收集。</span></div></header>
+<main class="wrap">
+<div class="workspace">
+<section class="preview">
+<div class="bar heading"><h2>名片預覽</h2><div class="switch"><button id="front">正面</button><button id="back">背面</button></div></div>
+<div class="stage"><canvas id="card" tabindex="0" role="button" aria-label="放大看名片"></canvas></div>
+<div class="bar caption"><button id="design" aria-label="換款式"></button><span id="dim"></span></div>
+<div id="warning" role="alert"></div>
+<div class="actions"><button id="print" class="primary"><i data-icon="print"></i>印出來</button><button id="save"><i data-icon="save"></i>存圖或分享</button></div>
+<div class="sub">一張 A4 可印 10 張，含裁切線</div>
+</section>
+<section class="editor">
+<div class="bar"><h2>填寫資料</h2><button id="clear">清空資料</button></div>
+<div id="fields"></div>
+<details id="extras"><summary><i data-icon="pic"></i>照片、標誌與 QR Code</summary>
+<label>照片或標誌（取代正面插畫）<input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label><button id="remove">移除圖片</button><p>圖片會去掉拍攝地點。條碼放在背面。</p>
+<label>掃描後<select id="mode"><option value="none">不放條碼</option><option value="contact">加聯絡人（姓名和電話）</option><option value="url">開啟網址</option><option value="line">開啟 LINE 連結</option></select></label>
+<label id="linkbox">連結<input type="url" id="url" placeholder="https://"></label></details>
+<details><summary><i data-icon="size"></i>尺寸與文字顏色</summary>
+<label>名片尺寸<select id="width"><option value="90">9 × 5.4 公分</option><option value="85">8.5 × 5.4 公分</option></select></label><label>正面文字<input type="color" id="color"></label><p id="contrast"></p></details>
+<div id="inlineError"></div><p class="privacy">印在外面給很多人的名片，不要寫家裡地址和私人電話。</p>
+</section>
+</div>
+<section class="gallery"><div class="bar"><h2>挑個款式 <small>12 款</small></h2><span>點一下就能套用</span></div><div id="grid"></div></section>
+<div class="links"><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div>
+<footer><a class="ed-how" href="https://emilyduet.github.io/tools/how/name-card/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<dialog id="zoom"><form method="dialog"><button aria-label="關閉">×</button></form><canvas id="large"></canvas></dialog><dialog id="paper"><form method="dialog"><button aria-label="關閉">×</button></form><h2>印出名片</h2>
+<label>要印哪一面<select id="sides"><option value="front">只印正面</option><option value="both">雙面（長邊翻頁）</option><option value="back">只印背面</option></select></label>
+<p>選 A4 直式、實際大小（100%）。關閉頁首頁尾。每邊有 2 公釐出血，沿裁切線剪。</p>
+<details><summary>雙面校正與測試頁</summary><p>先雙面印測試頁，長邊翻到背面，對光看十字。背面偏右 1 公釐，就往左移 1 公釐。</p>
+<div id="offset"></div><button id="proof">印雙面測試頁</button></details>
+<button class="primary" id="go">列印或存成 PDF</button></dialog>
+<dialog id="export"><form method="dialog"><button aria-label="關閉">×</button></form><h2>存圖或分享</h2><p id="face"></p><button class="primary" id="download">下載單張名片（300 dpi）</button><button id="share">分享圖片到 LINE 等應用程式</button><button id="a4">下載 A4 圖片（10 張）</button></dialog>
+<div id="toast" role="status"></div><div id="pages"></div>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/name-card/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/name-card/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/name-card/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

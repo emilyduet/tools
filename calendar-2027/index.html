@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  2027 月曆自己印
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/calendar-2027/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/calendar-2027/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "2027 月曆自己印", "url": "https://emilyduet.github.io/tools/calendar-2027/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 月曆自己印｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="放自己的照片，印一份有農曆和放假日的月曆。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="2027 月曆自己印｜打開網頁就能用"><meta property="og:description" content="放自己的照片，印一份有農曆和放假日的月曆。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/calendar-2027/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/calendar-2027.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<header><div><b><svg viewBox="0 0 40 40" width="40" height="40"><rect x="3" y="6" width="34" height="31" rx="7" fill="#e86142"/><path d="M4 16H36M13 3V10M27 3V10" stroke="#fff9ef" stroke-width="3" stroke-linecap="round"/><path d="M20 32Q8 23 15 21Q18 20 20 23Q24 18 27 23Q29 26 20 32" fill="white"/></svg>2027 月曆自己印</b><small>照片和資料只留在這台裝置，不上傳、不連網、不收集。</small></div></header>
+<main>
+<section id="panel">
+<h1>做一本自己的月曆</h1>
+<p>放上喜歡的照片，把一整年的回憶帶回家。</p>
+<h2>選擇款式</h2>
+<div id="formats">
+<button><svg viewBox="0 0 60 50"><rect x="15" y="4" width="33" height="43" rx="2" fill="#ecd9b8"/><rect x="11" y="2" width="33" height="43" rx="2" fill="white"/><path d="M14 22V6H41V22Z" fill="#9edbd5"/><path d="M14 22L25 11L33 19L38 14L41 22Z" fill="#398979"/><circle cx="34" cy="10" r="3" fill="#ed724c"/><path d="M15 28H40M15 34H40M15 40H40" stroke="#75958d" stroke-width="3" stroke-dasharray="3 2"/></svg>每月一張<span>12 張 A4</span></button>
+<button><svg viewBox="0 0 60 50"><rect x="13" y="2" width="34" height="44" rx="2" fill="white"/><path d="M16 6H44V16H16Z" fill="#ffbd73"/><path d="M16 16l10-7 8 5 5-4 5 6" fill="#ef754a"/><path d="M17 21H44M17 27H44M17 33H44M17 39H44" stroke="#719c94" stroke-width="4" stroke-dasharray="7 2"/></svg>全年一張<span>1 張 A4</span></button>
+<button><svg viewBox="0 0 60 50"><path d="M15 9H45L56 42H4Z" fill="#db8443"/><path d="M15 9H49L40 42H4Z" fill="white"/><path d="M15 9H49L46 18H12Z" fill="#489888"/><path d="M14 23H43M12 29H41M10 35H39" stroke="#e89863" stroke-width="3" stroke-dasharray="4 2"/></svg>三角桌曆<span>摺好就能站</span></button>
+</div>
+<h2>放上自己的照片</h2>
+<input type="file" hidden id="files" multiple accept="image/*">
+<button id="upload"><i data-icon="photo"></i>選擇照片</button>
+<p class="hint">一次選 1～13 張。多張從一月排，第 13 張給全年曆和桌曆。沒放照片就用當季插畫。</p>
+<div id="photos"></div>
+<button class="row" id="add"><i data-icon="heart"></i>生日與紀念日<span id="count"></span>＋</button>
+<details><summary><i data-icon="gear"></i>月曆設定<span id="summary"></span>⌄</summary>
+<label>每週開始<select id="week"><option>星期日</option><option>星期一</option></select></label>
+<label>文字大小<select id="size"><option>一般</option><option>長輩大字</option></select></label></details>
+<div id="actions"><button id="print"><i data-icon="print"></i>印出來</button><button id="save"><i data-icon="down"></i>下載圖片</button></div>
+<p class="hint" id="help"></p>
+<button id="share">傳圖片給家人</button>
+<div class="links"><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div>
+</section>
+<section id="preview">
+<div id="nav"><button id="prev" aria-label="上一個月">‹</button><strong id="caption"></strong><button id="next" aria-label="下一個月">›</button></div>
+<canvas id="paper" width="1240" height="1754" aria-label="月曆預覽"></canvas>
+<div id="dots"></div><button id="zoom" aria-label="放大看月曆">放大看月曆</button>
+</section>
+</main>
+<dialog id="large"><button id="back">關閉大圖</button><div><canvas id="bigpaper" width="2480" height="3508"></canvas></div></dialog><footer><span id="privacy">照片和資料只留在這台裝置，不上傳、不連網、不收集。<br></span>放假日照行政院人事行政總處公告，公司行號請看自己公司的安排<br><a class="ed-how" href="https://emilyduet.github.io/tools/how/calendar-2027/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+<dialog id="editor"><form id="form"><h2>每年標在月曆上</h2>
+<label>名稱<input id="name" required maxlength="16" placeholder="例如阿嬤生日"></label>
+<div><select id="kind" aria-label="曆法"><option>國曆</option><option>農曆</option></select><select id="month" aria-label="月"></select><select id="date" aria-label="日"></select></div>
+<button id="submit">加入月曆</button><div id="events"></div><button type="button" id="close">完成</button></form></dialog>
+<div id="message" role="status"></div><div id="pages"></div>
+<script src="holidays.js"></script><script src="core.js"></script><script src="art.js"></script><script src="render.js"></script><script src="app.js"></script>
+<script src="output.js"></script><!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/calendar-2027/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/calendar-2027/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/calendar-2027/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

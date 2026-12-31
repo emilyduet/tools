@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  繳費日放進手機
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/bill-reminder/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/bill-reminder/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "繳費日放進手機", "url": "https://emilyduet.github.io/tools/bill-reminder/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>繳費日放進手機｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="房租、水電、保險一次排好，時間到手機自己提醒。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="繳費日放進手機｜打開網頁就能用"><meta property="og:description" content="房租、水電、保險一次排好，時間到手機自己提醒。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/bill-reminder/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/bill-reminder.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<header><nav><b><svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="30" rx="7" fill="#147364"/><path d="M12 4v7m16-7v7" stroke="#173f39" stroke-width="4"/><path d="m12 23 6 6 10-12" stroke="white" stroke-width="3"/></svg>繳費日放進手機</b><button id="help">ⓘ 手機怎麼加？</button></nav></header>
+<main>
+<section class="intro"><h1>繳費的日子，<span>讓手機提醒你</span></h1>
+<p>選好日期，匯入行事曆，再開啟通知。</p></section>
+<div class="layout">
+<section class="editor">
+<div class="bar"><h2>我的繳費清單</h2><button class="outline" id="add">＋ 選擇項目</button></div>
+<p id="count"></p><div id="rows"></div>
+<p class="privacy">資料只留在這台裝置，不上傳、不連網、不收集。</p><div id="notice" role="status"></div>
+</section>
+<section class="result">
+<div class="stage"><a id="hint" href="#add">範例・改清單</a>
+<svg class="cat" viewBox="0 0 180 80" aria-hidden="true">
+<g stroke="#583e2d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="#ffb554">
+<path d="M110 60Q170 72 167 40C165 29 152 34 155 43Q156 52 119 45"/>
+<path d="M51 61C51 5 145 6 143 60Z"/><path stroke="#cb7027" stroke-width="6" d="M100 23l-2 10m17-7-4 10m19-1-6 7"/>
+<path d="M17 49 19 14 35 26Q46 23 56 26L72 13 76 49Q73 70 47 66 19 67 17 49"/>
+<path fill="#fff5dc" stroke="none" d="M20 51Q42 34 73 50 68 65 45 64 25 64 20 51"/>
+<path d="M29 43q4 5 8 0m17 0q4 5 8 0M43 50l3 2 3-2m-3 2q-3 6-7 2m7-2q3 6 7 2M13 47l10 2m-9 6 9-2m46-4 11-3m-11 7 10 2" fill="none"/>
+<path fill="#fff5dc" d="M23 60c-15-8-20 13-6 12 8 0 13-6 6-12M72 60c-14 0-10 16 2 12 10-3 7-12-2-12M118 61c-1-12 22-13 21 0Z"/>
+</g></svg>
+<div class="paper"><div class="month"><button id="prev" aria-label="上個月">‹</button><strong id="month"></strong><button id="next" aria-label="下個月">›</button></div><div id="grid"></div></div>
+</div>
+<button class="primary" id="download"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下載手機行事曆</button>
+<div class="actions"><button id="annual">▦　列印一年繳費表</button><button id="share">↗　分享年表</button></div>
+<div id="message" role="status"></div>
+</section></div>
+<div class="links"><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div>
+<footer><a class="ed-how" href="https://emilyduet.github.io/tools/how/bill-reminder/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<dialog><div class="bar"><h2 id="title"></h2><button id="close" aria-label="關閉">✕</button></div><div id="content"></div></dialog>
+<template id="guide">
+<p>先建一個叫「繳費」的行事曆，只放這份清單。匯入時選它，日後才好整批刪除。</p>
+<h3>iPhone</h3>
+<div class="diagram"><b><svg viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="28" rx="4"/><path d="M14 26h4M11 9h10m-10 4h10m-10 4h6"/></svg>行事曆</b> → <b><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="23" rx="4"/><path d="M10 3v6m12-6v6M4 12h24M16 16v9m-5-4h10"/></svg>加入行事曆</b> → <b><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="m9 16 5 5 9-10"/></svg>繳費</b></div>
+<p>打開內建「行事曆」，點下方「行事曆」再新增。若已移除，先重新安裝。用內建「郵件」開啟寄給自己的 .ics 附件，點「加入全部」，選「繳費」。從「檔案」開啟若只有預覽，請用郵件。寄信會把檔案交給郵件服務。</p>
+<h3>Android</h3>
+<div class="diagram"><b><svg viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="20" rx="2"/><path d="M16 24v5m-6 0h12M7 10h18M7 15h9"/></svg>電腦設定</b> → <b><svg viewBox="0 0 32 32"><path d="M4 10h24l-6-6m6 18H4l6 6"/></svg>匯入與匯出</b> → <b><svg viewBox="0 0 32 32"><path d="M16 3v18m-7-7 7 7 7-7M4 19v9h24v-9"/></svg>匯入</b></div>
+<p>先開手機的 Google 日曆，沒有就先安裝。部分手機可從「下載」開啟檔案，請確認能加入全部。若無法整批加入，將檔案傳到電腦，開同一帳戶的 Google 日曆網頁，在設定裡新增「繳費」日曆。按上圖操作，選檔和「繳費」，再按匯入。回手機打開這本日曆的同步與顯示。同步會把資料存到該帳戶。</p>
+<h3>確認手機會響</h3><p>在手機設定允許行事曆通知和聲音。匯入後打開一筆，核對日期、重複和提醒。部分程式會忽略檔案裡的提醒，請在行事曆補設。靜音或勿擾可能讓手機不響。</p>
+<h3>改過清單或想整批刪掉？</h3><p>重匯可能重複或略過修改。先確認「繳費」裡沒有其他要留的活動。iPhone 到行事曆列表按「繳費」旁的 ⓘ，選「刪除行事曆」。Android 到電腦日曆設定選「繳費」→「移除日曆」→「刪除」。同步裝置也會一起刪掉。要更新就重建同名日曆，再匯入新版。</p>
+</template>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/bill-reminder/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/bill-reminder/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/bill-reminder/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body></html>

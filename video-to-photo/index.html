@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  影片挑一張照片
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/video-to-photo/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/video-to-photo/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "影片挑一張照片", "url": "https://emilyduet.github.io/tools/video-to-photo/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'sha256-xnSiLyFy4bKygtaz7F/lzfjMU3wRjkJR2PP4UDW3cK8=' 'sha256-2UQb0Y8ANIyUbYklFKt/ExJVQjn1d5eZAqETchqTiFg='; style-src 'self' file: 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影片挑一張照片｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="從影片裡挑出最清楚的那一格，存成照片。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="影片挑一張照片｜打開網頁就能用"><meta property="og:description" content="從影片裡挑出最清楚的那一格，存成照片。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/video-to-photo/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/video-to-photo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style id="pageSize">@page{size:A4 landscape;margin:8mm}</style>
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<main>
+<header><div><h1><span class="logo"></span>影片挑一張照片</h1><p>只在本機處理，不上傳、不連網、不收集。</p></div>
+<button id="choose" class="primary"><i data-icon="film"></i>選影片</button><input id="file" type="file" accept="video/*,.mov,.mkv,.webm" hidden></header>
+<div id="notice" role="status"></div>
+<div class="layout">
+<section>
+<div class="stage"><canvas id="preview" width="960" height="540" aria-label="目前照片"></canvas><span id="demo">示範影片</span><button id="zoom" aria-label="放大檢查"><i data-icon="zoom"></i></button></div>
+<div class="transport"><button id="prev"><i data-icon="prev"></i>前一格</button><div><b id="time"></b><small id="number"></small></div><button id="next">後一格<i data-icon="next"></i></button></div>
+<div class="rail"><canvas id="strip" width="1440" height="116"></canvas><input id="slider" aria-label="影片時間軸" type="range" min="0" max="119" value="51"></div>
+<div class="ends"><span>00:00</span><span id="end"></span></div>
+<div id="quickStatus" role="status"></div><button id="quickAdd" hidden>＋ 加入這一格</button><button id="quick" class="primary">存成照片</button><div class="actions"><button id="auto"><i data-icon="stars"></i>自動挑清楚的畫面</button><button id="compare"><i data-icon="compare"></i>並排比較</button></div>
+<div id="hint" role="status"></div><div id="progress" role="status"></div><button id="batch" hidden>一次存照片（ZIP）</button><div id="batchStatus" role="status"></div><div id="results"></div><button id="hideResults" hidden>收起候選畫面</button>
+</section>
+<aside>
+<div class="tabs"><button id="single" class="active">單張照片</button><button id="series">連續動作</button></div>
+<div id="many" hidden><p>依序加入，最多九張。按小圖可移除。</p><button id="add">＋ 加入這一格</button><div id="chosen"></div><canvas id="sheet" hidden></canvas><div id="gridNote"></div><div class="row" id="grid"><button class="active">橫排</button><button>九宮格</button></div></div>
+<div class="label"><strong>裁切比例</strong><button id="reset">還原</button></div>
+<div class="row" id="ratios"></div>
+<div id="shiftBox" hidden><label for="shift">移動裁切位置</label><input id="shift" type="range" value="50"></div>
+<div class="label"><strong>亮度</strong><output id="level">0</output></div>
+<input type="range" id="light" aria-label="亮度" min="-40" max="60" value="0">
+<div class="row tools"><button id="rotate"><i data-icon="rotate"></i>向右轉</button><button id="print"><i data-icon="print"></i>列印</button></div>
+<div class="label"><strong>照片格式</strong><span id="size"></span></div>
+<div id="formats" class="row"><button class="active">JPEG</button><button>PNG</button></div>
+<div class="row save"><button class="primary" id="download"><i data-icon="save"></i>存成照片</button><button id="share"><i data-icon="share"></i>分享</button></div>
+<div id="message" role="status"></div>
+<div id="links" hidden><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div>
+</aside>
+</div>
+<footer><a class="ed-how" href="https://emilyduet.github.io/tools/how/video-to-photo/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<dialog id="viewer"><div class="label"><strong id="heading"></strong><button id="close">關閉 ✕</button></div><div id="pane"></div><div class="row" id="modalTools"></div></dialog>
+<img id="paper" alt="列印照片">
+<script src="core.js"></script><script src="summer.js"></script><script src="app.js"></script>
+<script src="video.js"></script><!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/video-to-photo/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/video-to-photo/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/video-to-photo/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

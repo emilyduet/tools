@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  生字練習簿自己印
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/writing-practice/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/writing-practice/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "生字練習簿自己印", "url": "https://emilyduet.github.io/tools/writing-practice/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生字練習簿自己印｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="打上要練的字，印出田字格、米字格的練習紙。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="生字練習簿自己印｜打開網頁就能用"><meta property="og:description" content="打上要練的字，印出田字格、米字格的練習紙。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/writing-practice/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/writing-practice.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style id="paper"></style>
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<header><div class="bar">
+<h1><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="3" width="40" height="42" rx="9" fill="#13766a"/><path stroke="white" fill="none" stroke-width="2" d="M11 13H32V35H11ZM11 24H32M21.5 13V35"/><path d="M25 30L26 22L41 5Q46 3 47 10L32 28Z" fill="#ffbd55" stroke="#fff" stroke-width="2"/></svg>生字練習簿自己印</h1>
+<span class="privacy">只留在本機，不連網、不上傳、不收集。</span>
+</div></header>
+<main>
+<section class="settings">
+<div class="input block">
+<h2><b>1</b>想練什麼？</h2>
+<div id="mode" class="choices"></div>
+<label for="text" id="hint"></label>
+<textarea id="text" rows="3" maxlength="4000"></textarea>
+<div class="sub"><span id="count"></span><button id="reset">換回範例</button><button id="clear">清空</button></div>
+</div>
+<div class="options block">
+<h2><b>2</b>挑選格子</h2>
+<div id="grid" class="choices"></div>
+<div id="phonetic" hidden><label for="sounds">自己填注音，留空也可以</label><p id="order"></p><textarea id="sounds" maxlength="4000" placeholder="用空格隔開，跳過一個字就填 -"></textarea><div id="soundError" role="status"></div></div>
+<h3>格子大小 <small id="measure"></small></h3><div class="choices" id="size"></div>
+<div class="steps" id="steps"></div>
+<h3>紙張方向</h3><div class="choices" id="wide"></div>
+<label class="check"><input id="week" type="checkbox">做一整週（週一到週五）</label>
+<div id="schedule" hidden><div id="dailyBox"></div>不夠五天會留空白練習頁，多的接到下一週。</div>
+<label for="note">印在最下面的鼓勵話</label><input type="text" maxlength="32" id="note">
+<button id="back">回到預覽</button></div></section>
+<section class="result">
+<div class="toolbar"><strong>練習紙預覽</strong><button id="tune">選格子</button><button id="print"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8V3H18V8M6 17H2V8H22V17H18M6 14H18V22H6Z"/><circle cx="18" cy="11" r=".5"/></svg>印出來</button></div>
+<div id="warning">正在確認楷體…</div><div id="glyphWarning" hidden></div>
+<div class="board">
+<div id="preview"></div>
+</div>
+<div class="pager"><button id="prev" aria-label="上一頁">‹</button><span id="page"></span><button id="next" aria-label="下一頁">›</button></div>
+<div class="actions"><button id="download">下載這頁圖片（300 dpi）</button><button id="share">分享圖片</button></div>
+<div class="links"><button id="friend">把這個工具傳給朋友</button><a href="https://emilyduet.github.io/tools/">看其他免費工具</a></div>
+</section>
+</main>
+<footer><a class="ed-how" href="https://emilyduet.github.io/tools/how/writing-practice/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+<div id="status" role="status"></div><div id="sheets"></div>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/writing-practice/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/writing-practice/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",g=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);g.id="ed-inapp",g.setAttribute("role","dialog"),g.setAttribute("aria-label","換成手機的瀏覽器"),g.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const f=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/writing-practice/"),f.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{g.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},f.append(u),g.append(f);for(const t of["pointerdown","mousedown","touchstart","click"])g.addEventListener(t,t=>t.stopPropagation());document.body.append(g)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

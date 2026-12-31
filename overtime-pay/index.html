@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  加班費算一算
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/overtime-pay/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/overtime-pay/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "加班費算一算", "url": "https://emilyduet.github.io/tools/overtime-pay/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加班費算一算｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="填月薪和時數，算出過年上班該多領多少。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="加班費算一算｜打開網頁就能用"><meta property="og:description" content="填月薪和時數，算出過年上班該多領多少。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/overtime-pay/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/overtime-pay.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06080c">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<main>
+<header><h1><svg viewBox="0 0 40 18" aria-hidden="true"><rect x="1" y="1" width="13" height="16" rx="5"/><rect x="26" y="1" width="13" height="16" rx="5"/></svg>加班費算一算</h1><p class="lead">加班、休息日上班、過年上班，照勞基法最少該多領多少，連算式一起給你。</p></header>
+<section class="panel noprint">
+<h2 class="first">1　你的薪水</h2>
+<div class="seg" role="radiogroup" aria-label="薪水怎麼算">
+<label class="segb"><input type="radio" name="mode" value="month" checked><span>我領月薪</span></label>
+<label class="segb"><input type="radio" name="mode" value="hour"><span>我知道時薪</span></label>
+</div>
+<label for="pay" id="payLabel">月薪（元）</label>
+<input id="pay" inputmode="numeric" autocomplete="off" value="36000">
+<p class="note" id="payHint"></p>
+<p class="rate">平日每小時工資額 <b id="hourly">150</b> 元<span id="hourlyHow"></span></p>
+</section>
+<section class="panel noprint">
+<h2 class="first">2　哪幾天多上班</h2>
+<div id="list"></div>
+<button type="button" id="add">＋ 再加一天</button>
+</section>
+<section class="panel" id="result" aria-live="polite">
+<p class="cap">月薪以外，最少該多領</p>
+<p class="big"><span id="total">0</span><small> 元</small></p>
+<p class="note" id="totalNote"></p>
+<div id="detail"></div>
+<div class="row noprint"><button type="button" class="primary" id="copy">複製算式</button><button type="button" id="share">傳給家人</button></div>
+<p class="note noprint" id="msg" role="status"></p>
+</section>
+<section class="panel">
+<h2 class="first">2027 過年，哪幾天是國定假日</h2>
+<ul class="days" id="ny"></ul>
+<p class="note">這 5 天公司請你上班，要你同意，而且要加發一日工資。2/6、2/7 剛好是星期六、日，如果碰到你的例假或休息日，怎麼補假各家公司排法不同，請看班表或問公司。公家機關補假到 2/10，民間公司不一定照這樣放。</p>
+</section>
+<details>
+<summary>四種日子，法律怎麼算</summary>
+<table>
+<tr><th>哪一種</th><th>最少怎麼給</th></tr>
+<tr><td>平日加班</td><td>前 2 小時每小時 ×4/3，再 2 小時 ×5/3。一天連正常上班最多 12 小時。</td></tr>
+<tr><td>休息日上班</td><td>前 2 小時 ×4/3，第 3～8 小時 ×5/3，第 9～12 小時 ×8/3。</td></tr>
+<tr><td>國定假日上班</td><td>8 小時以內，加發一日工資（上半天也是一日）。超過 8 小時的部分照平日加班算。</td></tr>
+<tr><td>例假日</td><td>原則上不能叫你上班。只有天災、事變、突發事件可以，要加發一日工資，事後還要補假。</td></tr>
+</table>
+<p class="note">「×4/3」就是平日每小時工資額再多給三分之一。月薪的人，平日每小時工資額＝月薪 ÷ 30 ÷ 8。</p>
+</details>
+<details>
+<summary>這個算法沒算到的</summary>
+<ul class="plain">
+<li>這是照勞基法<b>最低標準</b>粗估，實際以公司和當地勞工局為準。公司給得比法律好，照公司的。</li>
+<li>月薪要算哪些項目（全勤、伙食、津貼算不算），每家公司不同，有疑問請問勞工局。</li>
+<li>變形工時、輪班、責任制（勞基法第 84 條之 1）、部分工時每天不滿 8 小時的人，算法會不一樣。</li>
+<li>填「時薪」是直接拿它當平日每小時工資額，並假設一天正常上班 8 小時。</li>
+<li>選擇補休不領錢、天災時的平日加班（加倍發給），這裡沒有算。</li>
+<li>有爭議可以打勞動部免付費專線 <b>1955</b>。</li>
+</ul>
+</details>
+<p class="src">資料來源（查詢日期 2026/12/31，適用 2027 年）：<br>
+勞動基準法第 24、32、36、37、39、40 條，全國法規資料庫 law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030001<br>
+勞動部「加班費試算系統」calcr2.mol.gov.tw（平日每小時工資額＝月薪 ÷ 30 ÷ 8、各種日子的算法和範例）<br>
+紀念日及節日實施條例第 6 條，law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020095<br>
+行政院人事行政總處「中華民國 116 年政府行政機關辦公日曆表」dgpa.gov.tw</p>
+<footer>資料只留在這台裝置，不上傳、不連網、不收集。<br><a href="https://emilyduet.github.io/tools/">看其他免費工具</a><br><a class="ed-how" href="https://emilyduet.github.io/tools/how/overtime-pay/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+</main>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/overtime-pay/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/overtime-pay/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",f=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);f.id="ed-inapp",f.setAttribute("role","dialog"),f.setAttribute("aria-label","換成手機的瀏覽器"),f.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const g=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/overtime-pay/"),g.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{f.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},g.append(u),f.append(g);for(const t of["pointerdown","mousedown","touchstart","click"])f.addEventListener(t,t=>t.stopPropagation());document.body.append(f)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  春聯自己印
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/tools/spring-couplets/
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/tools/spring-couplets/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "春聯自己印", "url": "https://emilyduet.github.io/tools/spring-couplets/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>春聯自己印｜免費，打開網頁就能用｜EmilyDuet</title>
+<meta name="description" content="63 副挑一副或自己寫，A4 印出來就能貼。免費、不用登入，資料留在你的手機裡。">
+<meta property="og:type" content="website"><meta property="og:site_name" content="EmilyDuet"><meta property="og:title" content="春聯自己印｜打開網頁就能用"><meta property="og:description" content="63 副挑一副或自己寫，A4 印出來就能貼。免費、不用登入。"><meta property="og:url" content="https://emilyduet.github.io/tools/spring-couplets/"><meta property="og:image" content="https://emilyduet.github.io/tools/og/spring-couplets.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<style>@media print{#ed-credit{display:none!important}}</style>
+<style>.ed-how,.ed-how+a{white-space:nowrap}@media print{.ed-how{display:none!important}}</style>
+</head>
+<body>
+<header><div class="brand"><b>春</b><h1>春聯自己印</h1></div><span>挑一副，或自己寫，用 A4 印好貼上門。</span><small>只存這台裝置，不上傳、不連網、不收集。</small></header>
+<main>
+<section class="left">
+<div id="scene"><canvas id="view" aria-label="春聯成品預覽"></canvas></div>
+<div class="actions"><button class="primary" id="print"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 18H3V8h18v10h-3M6 14h12v7H6zM16 11h2"/></svg>印出來</button><button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>下載圖片</button><button id="share" aria-label="傳給家人" title="傳給家人"><svg viewBox="0 0 24 24"><path d="M9 12H5v9h14v-9h-4M12 15V2M7 7l5-5 5 5"/></svg></button></div>
+<div id="summary"></div><div role="status" id="status"></div>
+</section>
+<section class="panel">
+<div class="tabs"><button id="pick">挑春聯</button><button id="write">自己寫</button></div>
+<label>春聯款式<select id="kind"></select></label>
+<div id="library"><strong>選個主題</strong><div id="groups"></div>
+<div class="choice"><button id="prev" aria-label="上一副">‹</button><div id="verse"></div><button id="next" aria-label="下一副">›</button></div>
+<div id="count"></div></div>
+<div id="fields"></div><div id="note"></div>
+<div id="hint"></div>
+<label>列印尺寸<select id="size"><option>一張一字</option><option>一張兩字</option><option>迷你版・整副一張 A4</option></select></label>
+<label>紙張與墨色<select id="mode"><option>紅底彩印（很耗墨）</option><option>省墨・自備紅紙</option><option>描字塗色</option></select></label>
+<details id="more"><summary>字體、邊框與橫批方向</summary>
+<label>字體<select id="font"></select></label><div id="detect"></div>
+<label>邊框<select id="frame"><option>如意回紋</option><option>梅花迎春</option><option>菱格雙線</option><option>無邊框</option></select></label>
+<label><input type="checkbox" id="dots">金色點點</label><label><input type="checkbox" id="gold">金色字（一般印表機印成黃褐色）</label>
+<label id="direction">橫批方向<select id="rtl"><option>從左到右</option><option>從右到左</option></select></label>
+</details>
+<button id="back">回上方看成品</button>
+</section>
+</main>
+<aside><details><summary>春聯怎麼貼？</summary>面對門，右邊貼上聯，左邊貼下聯。直聯從上往下讀。橫批貼正上方，選好方向後，兩張接起來也要照預覽的順序。<p>想存成 PDF，請按「印出來」，再選「另存為 PDF」。列印選 A4、實際大小，關閉頁首頁尾。大張沿角落記號裁切，依紙邊編號拼接，從背面貼膠帶。迷你版沿各條外緣剪下。</p></details>
+<button id="friend">把這個工具傳給朋友</button>　<a href="https://emilyduet.github.io/tools/">看其他免費工具</a></aside>
+<footer><a class="ed-how" href="https://emilyduet.github.io/tools/how/spring-couplets/">不會用？看圖解</a><br><a href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ">EmilyDuet 製作．CC BY-NC 4.0</a></footer>
+<div id="pages"></div>
+<script src="core.js"></script><script src="app.js"></script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const t=document.getElementById("ed-credit"),o=location.hostname;for(const o of["pointerdown","mousedown","touchstart","click"])t.addEventListener(o,t=>t.stopPropagation());o&&"emilyduet.github.io"!==o&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(o)&&(t.textContent="原作 EmilyDuet，看原版",t.href="https://emilyduet.github.io/tools/spring-couplets/"),console.log("%cEmilyDuet","font:700 22px sans-serif;color:#ff8a5c","\n原版：https://emilyduet.github.io/tools/spring-couplets/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處")})();</script>
+<!-- EmilyDuet:end -->
+<!-- EmilyDuet:inapp -->
+<script>(()=>{const t="openExternalBrowser",e=navigator.userAgent,o=/https:\/\/emilyduet\.github\.io\/[\w\-.\/]*(\?[\w\-.=&%]*)?/g,r=e=>"string"==typeof e?e.replace(o,e=>e.includes(t+"=")?e:e+(e.includes("?")?e.endsWith("?")?"":"&":"?")+t+"=1"):e,n=navigator.share;if(n)try{navigator.share=t=>{if(!t||"object"!=typeof t)return n.call(navigator,t);const e={...t};for(const t of["url","text"])"string"==typeof e[t]&&(e[t]=r(e[t]));return n.call(navigator,e)}}catch{}const a=navigator.clipboard,i=a&&a.writeText;if(i)try{a.writeText=t=>i.call(a,r(t))}catch{}const p=new URL(location.href),s=p.searchParams.has(t);if(s){p.searchParams.delete(t);try{history.replaceState(history.state,"",p)}catch{}}const d=/\bLine\//.test(e),c=/FBAN|FBAV|FB_IAB|Instagram/.test(e);if(!d&&!c)return;try{if(sessionStorage.getItem("ed-inapp"))return}catch{}const x=(t,e,o)=>{const r=document.createElement(t);return r.style.cssText=e,o&&(r.textContent=o),r},l="'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif",g=x("div","position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:0 auto;z-index:2147483646;box-sizing:border-box;padding:18px 18px 14px;border-radius:16px;background:#fff;color:#221a1e;border:1px solid #d9d2d5;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:left;font:400 17px/1.55 "+l);g.id="ed-inapp",g.setAttribute("role","dialog"),g.setAttribute("aria-label","換成手機的瀏覽器"),g.append(x("p","margin:0 0 4px;padding:0;font:700 19px/1.4 "+l+";color:#221a1e",d&&!s?"用手機的瀏覽器打開比較順":"請換成手機的瀏覽器"),x("p","margin:0 0 14px;padding:0;color:#4d4247;font:400 17px/1.55 "+l,(d?"你正在 LINE 裡面看，":"你正在別的 App 裡面看，")+"下載圖片或列印可能沒反應。"+(d&&!s?"":"點畫面角落的選單，選「用瀏覽器開啟」。")));const f=x("div","display:flex;gap:10px;flex-wrap:wrap"),b="box-sizing:border-box;min-height:48px;margin:0;padding:11px 16px;border-radius:12px;text-align:center;text-decoration:none;cursor:pointer;font:700 17px/1.4 "+l+";";if(d&&!s){const t=x("a",b+"flex:1 1 180px;background:#1f6b4f;color:#fff;border:0","用瀏覽器打開");t.href=r("https://emilyduet.github.io/tools/spring-couplets/"),f.append(t)}const u=x("button",b+"flex:1 1 110px;background:#fff;color:#221a1e;border:1px solid #b9aeb3",d&&!s?"先在這裡看":"知道了");u.type="button",u.onclick=()=>{g.remove();try{sessionStorage.setItem("ed-inapp","1")}catch{}},f.append(u),g.append(f);for(const t of["pointerdown","mousedown","touchstart","click"])g.addEventListener(t,t=>t.stopPropagation());document.body.append(g)})();</script>
+<style>@media print{#ed-inapp{display:none!important}}</style>
+<!-- EmilyDuet:inapp:end -->
+</body>
+</html>
